@@ -1,7 +1,7 @@
 # Jitsi Meet Flutter SDK
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-darkblue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![pub package](https://img.shields.io/badge/pub-v13.3.4-blue)](https://pub.dev/packages/jitsi_meet_flutter_sdk)
+[![pub package](https://img.shields.io/badge/pub-v13.4.0-blue)](https://pub.dev/packages/jitsi_meet_flutter_sdk)
 
 The Jitsi Meet Flutter SDK provides the same user experience as the Jitsi Meet app, in the form of a Flutter plugin so that you can embed and customize Jitsi Meet in your own Flutter app.
 
@@ -32,7 +32,7 @@ $ flutter pub add jitsi_meet_flutter_sdk
 The command above will add this to the `pubspec.yaml` file in your project (you can do this manually):
 ```yaml
 dependencies:
-    jitsi_meet_flutter_sdk: ^13.3.4
+    jitsi_meet_flutter_sdk: ^13.4.0
 ```
 
 ### Install 
@@ -72,6 +72,14 @@ Make sure in `Podfile` from `ios` directory you set the ios version `15.1 or hig
 ```
 platform :ios, '15.1'
 ```
+
+CocoaPods Trunk is read-only since December 2, 2026, so `JitsiMeetSDK` 13.4.0 is not on Trunk. Add this line inside `target 'Runner' do` in the same `Podfile`, before `flutter_install_all_ios_pods`:
+
+```
+pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
+```
+
+Then run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` from the `ios` directory.
 
 The plugin requests camera and microphone access, make sure to include the required entries for `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in your `Info.plist` file from the `ios/Runner` directory.
 

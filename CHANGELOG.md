@@ -1,3 +1,8 @@
+## 13.4.0 
+
+* chore(deps): update native sdks to 13.4.0 [2c9deea](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/2c9deeae6560c4f0cefac0ec67cc7f4a353c5c88).
+* iOS: CocoaPods Trunk is read-only, so JitsiMeetSDK 13.4.0 is not on Trunk. Add `pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'` to your app's `Podfile` (see README).
+
 ## 13.3.4 
 
 * chore(deps): update ios sdk to 13.3.4 [dcf9e46](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/dcf9e46e551b6ffd16f7f6d28457a4d890c1fa7f).
