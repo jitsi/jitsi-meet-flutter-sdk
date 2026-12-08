@@ -79,7 +79,8 @@ CocoaPods Trunk is read-only since December 2, 2026, so `JitsiMeetSDK` 13.4.0 is
 pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
 ```
 
-Then run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` from the `ios` directory.
+For a new setup, run `pod install` from the `ios` directory.
+If you upgrade from an earlier plugin version, run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` instead.
 
 The plugin requests camera and microphone access, make sure to include the required entries for `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in your `Info.plist` file from the `ios/Runner` directory.
 
