@@ -2,19 +2,13 @@
 
 version=$(curl -s https://raw.githubusercontent.com/jitsi/jitsi-meet-release-notes/master/CHANGELOG-MOBILE-SDKS.md | grep -E '# \[[0-9]+\.[0-9]+\.[0-9]+\]' | head -1 | cut -d']' -f1 | cut -d'[' -f2)
 gradle_repo="org.jitsi.react:jitsi-meet-sdk"
-pod_repo="JitsiMeetSDK"
+spm_repo="jitsi-meet-ios-sdk-releases.git"
 version_regex="(\d+\.)?(\d+\.)?(\*|\d+)"
 perl -i -pe"s/$gradle_repo:$version_regex/$gradle_repo:$version/" android/build.gradle
-perl -i -pe"s/($pod_repo', )'$version_regex'/\1'$version'/" ios/jitsi_meet_flutter_sdk.podspec
-
-cd example/ios
-
-pod --silent update JitsiMeetSDK
-
-cd ../..
+perl -i -pe"s/($spm_repo\", exact: )\"$version_regex\"/\1\"$version\"/" ios/jitsi_meet_flutter_sdk/Package.swift
 
 git checkout main
 git pull origin main --rebase
-git add android/build.gradle example/ios/Podfile.lock ios/jitsi_meet_flutter_sdk.podspec
+git add android/build.gradle ios/jitsi_meet_flutter_sdk/Package.swift
 git commit -m "chore(deps): update native sdks to $version"
 git push origin main

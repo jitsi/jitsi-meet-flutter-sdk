@@ -67,20 +67,16 @@ jitsiMeet.join(options);
 
 ### iOS
 
-Make sure in `Podfile` from `ios` directory you set the ios version `15.1 or higher` 
+The plugin uses Swift Package Manager (SwiftPM) for its iOS dependencies.
+It requires Flutter 3.44 or later, where SwiftPM is on by default. The plugin does not support CocoaPods.
 
-```
-platform :ios, '15.1'
-```
+Set the iOS deployment target of your app to `15.1` or higher.
+In Xcode, select the `Runner` target and set **Minimum Deployments** to `15.1`.
 
-CocoaPods Trunk is read-only since December 2, 2026, so `JitsiMeetSDK` 13.4.0 is not on Trunk. Add this line inside `target 'Runner' do` in the same `Podfile`, before `flutter_install_all_ios_pods`:
+If you turned off SwiftPM for your app, turn it on again.
+Remove `enable-swift-package-manager: false` from your `pubspec.yaml`, or run `flutter config --enable-swift-package-manager`.
 
-```
-pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
-```
-
-For a new setup, run `pod install` from the `ios` directory.
-If you upgrade from an earlier plugin version, run `pod update JitsiMeetSDK jitsi_meet_flutter_sdk` instead.
+If you upgrade from an earlier plugin version, remove the `pod 'JitsiMeetSDK', :podspec => …` line from your `Podfile`.
 
 The plugin requests camera and microphone access, make sure to include the required entries for `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` in your `Info.plist` file from the `ios/Runner` directory.
 
