@@ -1,3 +1,9 @@
+## 13.4.1 
+
+* chore(deps): update ios sdk to 13.4.1 [a4d2ee1](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/a4d2ee106d385a62319e69e70c40a31e1c62b7ee).
+* iOS: the plugin uses Swift Package Manager instead of CocoaPods and requires Flutter 3.44 or later [ad1a55f](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/ad1a55f2c72be8d4b9ff45a5a14f44781a884ffa). Remove the `pod 'JitsiMeetSDK', :podspec => …` line from your app's `Podfile` (see README).
+* iOS uses JitsiMeetSDK 13.4.1 (Giphy 2.2.16 fix); Android stays on jitsi-meet-sdk 13.4.0.
+
 ## 13.4.0 
 
 * chore(deps): update native sdks to 13.4.0 [2c9deea](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/2c9deeae6560c4f0cefac0ec67cc7f4a353c5c88).
