@@ -1,3 +1,9 @@
+## 13.4.2 
+
+* chore(deps): update native sdks to 13.4.2 [a997967](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/a997967694f76237a7d8c5ba9184424a68476e20).
+* fix(android): compile plugin against SDK 35 [b471083](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/b4710837caac709912cb6a67ddc202adb64c4096). Needed for apps that build with Android Gradle plugin 9 (Flutter 3.50).
+* iOS uses JitsiMeetSDK 13.4.2; Android uses jitsi-meet-sdk 13.4.1.
+
 ## 13.4.1 
 
 * chore(deps): update ios sdk to 13.4.1 [a4d2ee1](https://github.com/jitsi/jitsi-meet-flutter-sdk/commit/a4d2ee106d385a62319e69e70c40a31e1c62b7ee).
