@@ -30,7 +30,7 @@ apply plugin: 'kotlin-android'
 
 android {
     namespace 'org.jitsi.jitsi_meet_flutter_sdk'
-    compileSdkVersion 34
+    compileSdkVersion 35
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
